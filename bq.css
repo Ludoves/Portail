@@ -1,0 +1,12 @@
+:root{--or:#f79210;--ja:#fcb40a;--gris:#9b9798;--noir:#f2f0ee;--fond:#0f0f0f;--trait:#2d2b2c;--carte:#1c1b1c;color-scheme:dark}
+body{margin:0;font:16px Barlow,sans-serif;background:var(--fond);color:var(--noir)}
+header{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;background:var(--carte);padding:8px 16px;border-bottom:6px solid var(--or);font:700 30px 'Barlow Condensed',sans-serif}header img{height:46px}header small{font:600 14px Barlow,sans-serif;color:var(--gris);margin-left:auto}
+nav{display:flex;overflow-x:auto;background:var(--carte);box-shadow:0 1px 4px #0002}main{max-width:760px;margin:auto;padding:12px 12px 60px}
+button,input,select,textarea{font:inherit;padding:10px;min-height:44px;box-sizing:border-box;border:1px solid #bdb8b0;border-radius:8px;background:var(--carte);color:inherit;max-width:100%}
+textarea{width:100%;min-height:90px}button{font-weight:600;cursor:pointer}.p{background:var(--or);border-color:var(--or)}nav button{border:0;border-radius:0;white-space:nowrap;background:none}nav .on{box-shadow:inset 0 -4px var(--or)}
+.l{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--carte);border-bottom:1px solid var(--trait);padding:8px 12px}.l b{flex:1;min-width:140px}.l small{color:var(--gris)}.off{opacity:.5;text-decoration:line-through}
+h3{margin:24px 0 8px;padding-left:10px;border-left:6px solid var(--or);font:700 22px 'Barlow Condensed',sans-serif}
+.card{background:var(--carte);padding:12px;margin:10px 0;border-radius:8px;border:1px solid var(--trait)}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.g select{width:100%}.g label{display:block;font-size:14px;color:var(--gris)}
+.tile{display:block;background:var(--carte);border-left:8px solid var(--or);border-radius:8px;padding:16px;margin:12px 0;color:inherit;text-decoration:none;box-shadow:0 1px 4px #0002}.tile b{font:700 24px 'Barlow Condensed',sans-serif}.tile small{display:block;color:var(--gris)}
+.p{color:#111}input,select,textarea{background:#242223}header,nav{background:#0f0f0f}
+.g>*{min-width:0}.g input{width:100%}

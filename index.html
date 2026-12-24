@@ -1,0 +1,46 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Boussiquet</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="icon" href="logo.png"><link rel="apple-touch-icon" href="logo.png"><meta name="theme-color" content="#0f0f0f">
+<style>
+:root{--or:#f79210;--ja:#fcb40a;--noir:#0f0f0f;--carte:#1c1b1c;--trait:#2d2b2c;--gris:#9b9798}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:radial-gradient(800px 420px at 90% -8%,#f7921033,transparent 60%),radial-gradient(500px 300px at -10% 110%,#fcb40a14,transparent 60%),var(--noir);color:#fff;font:16px Barlow,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:860px;margin:auto;padding:16px 18px 6px}header img{height:64px}
+#qui{display:flex;gap:10px;align-items:center;color:var(--gris);font-weight:600}
+button,input,select{font:inherit;min-height:46px;padding:10px 12px;border-radius:10px;border:1px solid #3a3839;background:#242223;color:#fff;max-width:100%}
+button{cursor:pointer;font-weight:600}.p{background:var(--or);border-color:var(--or);color:#111}
+main{flex:1;width:100%;max-width:860px;margin:auto;padding:6px 18px 30px}
+h1{font:700 32px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 2px}h1 span{color:var(--or)}
+.sous{color:var(--gris);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.tile{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 16px 16px;background:var(--carte);border:1px solid var(--trait);border-radius:18px;color:inherit;text-decoration:none;overflow:hidden;transition:transform .15s,border-color .15s}
+.tile::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,var(--or),var(--ja))}
+.tile:hover,.tile:active{transform:translateY(-3px);border-color:var(--or)}
+.ic{width:68px;height:68px;margin-bottom:6px}.tile b{font:700 22px 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.3px}@media(max-width:420px){.tile b{font-size:19px;letter-spacing:0}}.tile small{color:var(--gris);line-height:1.25}
+.box{max-width:420px;margin:26px auto;background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:8px 20px 20px}.box select,.box input{width:100%;margin:6px 0}.box button{width:100%;margin-top:8px}
+footer{text-align:center;color:#6f6b6c;font-size:13px;padding:18px}
+</style>
+<header><img src="logo-noir.png" alt="Boussiquet"><div id="qui"></div></header><main></main><footer>Charpente · Couverture · Bardage — Chinon</footer>
+<script src="bq.js"></script><script>
+const S=(o,c)=>`<svg class="ic" viewBox="0 0 64 64" fill="none" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">${c}</svg>`;
+const IC={
+locations:S(0,'<rect x="6" y="46" width="36" height="10" rx="5" stroke="#fff"/><path d="M13 46v-10h17l5 10" stroke="#fcb40a" fill="#fcb40a2a"/><path d="M30 38l14-22 14 13" stroke="#f79210"/><path d="M58 29l-3 9h-9" stroke="#f79210"/>'),
+vehicules:S(0,'<path d="M5 44V22h30v22" stroke="#fcb40a" fill="#fcb40a2a"/><path d="M35 29h13l10 11v4H35" stroke="#fff"/><circle cx="17" cy="46" r="5.5" stroke="#f79210" fill="#0f0f0f"/><circle cx="48" cy="46" r="5.5" stroke="#f79210" fill="#0f0f0f"/>'),
+echafaudage:S(0,'<path d="M17 8v50M47 8v50" stroke="#fff"/><path d="M17 20h30M17 34h30M17 48h30" stroke="#fcb40a"/><path d="M17 20l30 14M17 34l30 14" stroke="#f79210"/>'),
+bardage:S(0,'<rect x="7" y="6" width="50" height="44" rx="3" stroke="#fff"/><path d="M7 17h50M7 28h50M7 39h50" stroke="#fcb40a"/><path d="M7 58h50M7 54v8M57 54v8" stroke="#f79210"/>'),
+ardoise:S(0,'<path d="M5 28L32 7l27 21" stroke="#f79210"/><rect x="7" y="33" width="16" height="10" rx="2" stroke="#fff" fill="#fcb40a2a"/><rect x="24" y="33" width="16" height="10" rx="2" stroke="#fff" fill="#fcb40a2a"/><rect x="41" y="33" width="16" height="10" rx="2" stroke="#fff" fill="#fcb40a2a"/><rect x="15" y="46" width="16" height="10" rx="2" stroke="#fcb40a" fill="#fcb40a2a"/><rect x="33" y="46" width="16" height="10" rx="2" stroke="#fcb40a" fill="#fcb40a2a"/>'),
+donnees:S(0,'<ellipse cx="32" cy="15" rx="19" ry="7" stroke="#fcb40a" fill="#fcb40a2a"/><path d="M13 15v34c0 4 8.5 7 19 7s19-3 19-7V15M13 32c0 4 8.5 7 19 7s19-3 19-7" stroke="#fff"/><path d="M13 49" stroke="#f79210"/>')};
+const APPS=[{id:'locations',nom:'Locations',url:'/Location-V2/',d:'Machines et engins loués'},{id:'vehicules',nom:'Véhicules',url:'/Vehicules_Boussiquet/',d:'Réserver un véhicule'},{id:'echafaudage',nom:'Échafaudage',url:'/Echafaudage/',d:'Stock, demandes et retours'},{id:'bardage',nom:'Bardage',url:'/bardage-boussiquet/',d:'Calcul des surfaces de bardage'},{id:'ardoise',nom:'Ardoise',url:'/Ardoise/',d:'Pureau, ardoises, calculs de couverture'},{id:'donnees',nom:'Données',url:'/Portail/donnees.html',d:'Chantiers, personnel, utilisateurs'}];
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const retour=()=>{const r=new URLSearchParams(location.search).get('retour');return /^\/[\w\-\/.]*$/.test(r||'')?r:null};
+function accueil(m){$('#qui').innerHTML='<span>'+esc(m.nom)+'</span><button id="out">Quitter</button>';$('#out').onclick=()=>bq.logout();
+ const r=retour();if(r&&Object.keys(m.droits).length)return location.replace(r);
+ const l=APPS.filter(a=>m.droits[a.id]);
+ $('main').innerHTML=`<h1>Bonjour <span>${esc(m.nom.split(' ')[0])}</span></h1><p class="sous">Choisis ton application.</p>`+(l.length?`<div class="grid">${l.map(a=>`<a class="tile" href="${a.url}">${IC[a.id]}<b>${a.nom}</b><small>${a.d}</small></a>`).join('')}</div>`:'<p class="sous">Aucune application ne t\'est ouverte pour l\'instant.</p>')}
+async function connexion(){let n=[];try{n=await bq.rpc('core_noms')}catch(e){alert(e.message)}$('#qui').innerHTML='';
+ $('main').innerHTML=`<div class="box"><h1>Connexion</h1><select id="n"><option value="">Choisir ton nom</option>${n.map(x=>`<option>${esc(x)}</option>`).join('')}</select><input id="m" type="password" placeholder="Mot de passe" autocomplete="current-password"><button class="p" id="go">Se connecter</button><p class="sous" style="margin:12px 0 0;font-size:14px">Une seule connexion par appareil, valable pour toutes les applications.</p></div>`;
+ $('#go').onclick=async()=>{try{const r=await bq.login($('#n').value,$('#m').value);r.changer?nouveau($('#m').value):accueil(await bq.moi())}catch(e){alert(e.message)}}}
+function nouveau(ancien){$('main').innerHTML=`<div class="box"><h1>Ton mot de passe</h1><p class="sous">Le mot de passe actuel est provisoire. Choisis le tien.</p><input id="m1" type="password" placeholder="Nouveau mot de passe (6 caractères minimum)"><input id="m2" type="password" placeholder="Répète-le"><button class="p" id="go">Enregistrer</button></div>`;
+ $('#go').onclick=async()=>{if($('#m1').value!==$('#m2').value)return alert('Les deux mots de passe sont différents.');try{await bq.rpc('core_mdp',{p_token:bq.token,p_ancien:ancien,p_nouveau:$('#m1').value});accueil(await bq.moi())}catch(e){alert(e.message)}}}
+(async()=>{if(!bq.token)return connexion();try{const m=await bq.moi();if(m.changer){localStorage.removeItem('bq_session');return connexion()}accueil(m)}catch(e){if(/Session/.test(e.message)){localStorage.removeItem('bq_session');connexion()}else $('main').innerHTML='<p class="sous">'+esc(e.message)+'</p>'}})();
+</script></html>

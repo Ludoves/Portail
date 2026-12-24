@@ -1,0 +1,14 @@
+/* Charte Boussiquet commune à toutes les applications : fond noir, orange et jaune */
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap');
+html:root:root:root{--bg:#0f0f0f;--card:#1c1b1c;--ink:#f2f0ee;--tx:#f2f0ee;--mut:#9b9798;--line:#2d2b2c;--ln:#2d2b2c;--y:#f79210;--ac:#f79210;--head:#0f0f0f;color-scheme:dark}
+html:root body{background:#0f0f0f;color:#f2f0ee;font-family:Barlow,system-ui,sans-serif}
+h1,h2{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.4px}
+header{background:#0f0f0f!important;border-bottom:5px solid #f79210!important}
+header h1{color:#fff}
+input,select,textarea,.bqc{color-scheme:dark}
+.bqhome{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:none;margin-left:auto;border-radius:12px;background:#f79210;color:#111;text-decoration:none}
+.bqhome svg{width:24px;height:24px}
+.bqhome.fl{position:fixed;right:14px;bottom:14px;z-index:60;width:50px;height:50px;box-shadow:0 2px 12px #000a}
+.bqc{position:fixed;z-index:300;background:#242223;border:1px solid #f79210;border-radius:10px;overflow:auto;box-shadow:0 8px 24px #000b}
+.bqc div{padding:10px 12px;border-bottom:1px solid #2d2b2c;cursor:pointer;color:#f2f0ee;font:15px/1.25 Barlow,system-ui,sans-serif}
+.bqc div:hover{background:#f7921033}.bqc small{display:block;color:#9b9798;margin-top:2px}.bqc .none{color:#9b9798;cursor:default}
